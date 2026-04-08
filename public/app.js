@@ -77,15 +77,25 @@ function initLogin() {
 function initDashboard() {
     displayUsername.textContent = currentUser.Username;
     
-    // Initial fetch logs
-    fetchLogs();
+    // Admin vs Employee View Logic
+    const logsCard = document.querySelector('.logs-card');
+    const dashboardContent = document.querySelector('.dashboard-content');
+    
+    if (currentUser.Username === 'admin') {
+        // Only admins fetch and see logs
+        fetchLogs();
+        logInterval = setInterval(fetchLogs, 5000);
+    } else {
+        // Employees cannot see the logs card
+        logsCard.classList.add('hidden');
+        // Center the remaining card
+        dashboardContent.style.gridTemplateColumns = '1fr';
+        dashboardContent.style.maxWidth = '600px';
+    }
     
     // Log initial Login activity
     logActivity('Login');
     setStatusUI('Active');
-    
-    // Auto refresh logs every 5s
-    logInterval = setInterval(fetchLogs, 5000);
     
     // Auto log "Active" every 1 minute if user clicked something recently
     activityInterval = setInterval(() => {
