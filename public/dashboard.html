@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Logger | Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-page">
+    <nav class="navbar glass-container">
+        <div class="logo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-activity"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+            <span>Activity Logger Dashboard</span>
+        </div>
+        <div class="user-info">
+            Welcome, <span id="displayUsername">User</span>
+            <button id="logoutBtn" class="btn secondary-btn">Log Out</button>
+        </div>
+    </nav>
+
+    <main class="dashboard-content">
+        <!-- Status & Controls -->
+        <div class="controls-card glass-container">
+            <h2>Your Activity Status</h2>
+            <div id="alertBox" class="alert hidden">
+                ⚠️ INACTIVITY ALERT: No activity detected for 5 minutes!
+            </div>
+            
+            <div class="status-wrapper">
+                <div class="status-indicator active" id="statusDot"></div>
+                <h3 id="currentStatusText">Active</h3>
+            </div>
+            
+            <p>Simulate your presence here. Status automatically updates.</p>
+            <div class="action-buttons">
+                <button id="markActiveBtn" class="btn primary-btn pulse-anim">Set Active</button>
+                <button id="markInactiveBtn" class="btn dark-btn">Go AFK</button>
+            </div>
+        </div>
+
+        <!-- Recent Logs Table -->
+        <div class="logs-card glass-container">
+            <div class="logs-header">
+                <h2>Company Activity Logs</h2>
+                <span class="refresh-indicator">Auto-refreshing every 5s... <span class="spinner"></span></span>
+            </div>
+            
+            <div class="table-responsive">
+                <table id="logsTable">
+                    <thead>
+                        <tr>
+                            <th>Employee</th>
+                            <th>Status</th>
+                            <th>Timestamp</th>
+                        </tr>
+                    </thead>
+                    <tbody id="logsBody">
+                        <!-- Logs injected by JS -->
+                    </tbody>
+                </table>
+                <div id="noLogsMsg" class="hidden text-center">No logs found.</div>
+            </div>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

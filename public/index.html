@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Logger | Login</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="login-page">
+    <div class="glass-container login-box">
+        <div class="logo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-cloud"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path></svg>
+        </div>
+        <h1>Employee Portal</h1>
+        <p class="subtitle">Cloud Activity Logger</p>
+        
+        <form id="loginForm">
+            <div class="input-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" required placeholder="Ex: john_doe">
+            </div>
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" required placeholder="Ex: demo123">
+            </div>
+            <button type="submit" class="btn primary-btn" id="loginBtn">Sign In <span class="loader hidden" id="loginLoader"></span></button>
+            <p id="errorMsg" class="error-msg"></p>
+        </form>
+        
+        <div class="mock-warning" id="mockNotice">
+            Tip: For testing, use <strong>admin / password123</strong>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
